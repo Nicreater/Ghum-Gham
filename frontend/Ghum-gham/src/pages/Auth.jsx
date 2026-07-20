@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail, Lock, LogIn, UserPlus, ArrowRight, ShieldCheck,
-  GitHub, Twitter, Globe, CheckCircle2, Eye, EyeOff, AlertTriangle
+  Globe, CheckCircle2, Eye, EyeOff, AlertTriangle
 } from 'lucide-react';
 import useStore from '../store/useStore';
 
@@ -35,7 +35,7 @@ export default function Auth() {
     const endpoint = view === 'login' ? '/api/auth/login' : '/api/auth/signup';
 
     try {
-      const res = await fetch(`http://localhost:5000${endpoint}`, {
+      const res = await fetch(`${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -188,10 +188,10 @@ export default function Auth() {
               <Globe size={20} className="group-hover:scale-110 transition-transform" />
             </button>
             <button className="flex items-center justify-center p-4 bg-white/5 border border-white/5 rounded-2xl hover:bg-white hover:text-black transition-all group">
-              <GitHub size={20} className="group-hover:scale-110 transition-transform" />
+              <Globe size={20} className="group-hover:scale-110 transition-transform" />
             </button>
             <button className="flex items-center justify-center p-4 bg-white/5 border border-white/5 rounded-2xl hover:bg-white hover:text-black transition-all group">
-              <Twitter size={20} className="group-hover:scale-110 transition-transform" />
+              <Globe size={20} className="group-hover:scale-110 transition-transform" />
             </button>
           </div>
 

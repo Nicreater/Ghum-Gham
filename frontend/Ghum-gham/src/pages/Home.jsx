@@ -17,7 +17,7 @@ export default function Home() {
   const { darkMode } = useStore();
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/locations')
+    fetch('/api/locations')
       .then(res => res.json())
       .then(data => {
         setLocations(data);

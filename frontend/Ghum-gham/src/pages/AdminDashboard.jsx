@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Users, Map, Settings, CheckCircle, XCircle } from 'lucide-react';
+import { Users, Map, Settings, CheckCircle, XCircle, BarChart } from 'lucide-react';
 import useStore from '../store/useStore';
 import { useNavigate } from 'react-router-dom';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
@@ -30,9 +30,9 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     Promise.all([
-      fetch('http://localhost:5000/api/admin/analytics').then(res => res.json()),
-      fetch('http://localhost:5000/api/locations').then(res => res.json()),
-      fetch('http://localhost:5000/api/admin/users').then(res => res.json())
+      fetch('/api/admin/analytics').then(res => res.json()),
+      fetch('/api/locations').then(res => res.json()),
+      fetch('/api/admin/users').then(res => res.json())
     ]).then(([analyticsData, locationsData, usersData]) => {
       setAnalytics(analyticsData);
       setLocations(locationsData);
@@ -42,7 +42,7 @@ export default function AdminDashboard() {
 
   const handleApprove = async (id) => {
     try {
-      await fetch(`http://localhost:5000/api/locations/${id}/approve`, { method: 'PUT' });
+      await fetch(`/api/locations/${id}/approve`, { method: 'PUT' });
       setLocations(locations.map(loc => loc.id === id ? { ...loc, status: 'approved' } : loc));
     } catch (err) {
       console.error("Error approving", err);
@@ -61,7 +61,7 @@ export default function AdminDashboard() {
               onClick={() => setActiveTab('analytics')}
               className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'analytics' ? 'bg-primary-500 text-white' : 'hover:bg-gray-200 dark:hover:bg-gray-800'}`}
             >
-              <BarChartIcon size={20} /> Analytics
+              <BarChart size={20} /> Analytics
             </button>
             <button 
               onClick={() => setActiveTab('locations')}
@@ -239,7 +239,4 @@ export default function AdminDashboard() {
   );
 }
 
-// Quick inline icon component to avoid missing import
-const BarChartIcon = ({size}) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-);
+

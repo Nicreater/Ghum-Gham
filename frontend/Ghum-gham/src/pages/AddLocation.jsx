@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import { Camera, MapPin, Navigation, Info, CheckCircle } from 'lucide-react';
+import { MapPin, Navigation, Info, CheckCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import useStore from '../store/useStore';
 
@@ -47,7 +47,7 @@ export default function AddLocation() {
     };
 
     try {
-      const res = await fetch('http://localhost:5000/api/locations', {
+      const res = await fetch('/api/locations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

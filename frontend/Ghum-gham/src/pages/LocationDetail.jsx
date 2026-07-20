@@ -12,7 +12,7 @@ export default function LocationDetail() {
   const { darkMode } = useStore();
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/locations/${id}`)
+    fetch(`/api/locations/${id}`)
       .then(res => res.json())
       .then(data => {
         setLocation(data);
