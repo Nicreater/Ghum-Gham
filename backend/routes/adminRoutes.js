@@ -1,6 +1,6 @@
 import express from 'express';
 const router = express.Router();
-import adminController from '../controllers/adminController.js';
+import * as adminController from '../controllers/adminController.js';
 
 // Define routes
 router.get('/analytics', adminController.getAnalytics);
